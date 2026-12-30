@@ -13,6 +13,7 @@ const gates = {
   build: ["node_modules/vite/bin/vite.js", "build"],
 };
 const pastas = ["dominio", "ui", "armazenamento", "homilia"];
+const aceites = pastas.map((p) => `src/${p}/`).join(", ");
 
 function fail(message) {
   console.error(`app-gate: ${message}`);
@@ -39,9 +40,7 @@ if (src.length === 0 && listFiles("tests").length === 0) {
 
 for (const entry of src.length > 0 ? fs.readdirSync("src", { withFileTypes: true }) : []) {
   if (entry.isDirectory() && !pastas.includes(entry.name)) {
-    fail(
-      `pasta src/${entry.name}/ fora do combinado. Usa ${pastas.map((p) => `src/${p}/`).join(", ")}.`,
-    );
+    fail(`pasta src/${entry.name}/ fora do combinado. Usa ${aceites}.`);
   }
 }
 
