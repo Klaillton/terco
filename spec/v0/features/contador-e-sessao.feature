@@ -1,5 +1,5 @@
 # language: pt
-@RF-03 @RF-04 @RF-06 @RF-07
+@fatia-1 @RF-03 @RF-04 @RF-06 @RF-07
 Funcionalidade: Contador de contas e retoma da sessão
   Para corrigir enganos e interromper a oração
   Como pessoa que reza

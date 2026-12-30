@@ -1,13 +1,14 @@
 # language: pt
+@fatia-seguinte
 Funcionalidade: Homilia diária "Manhã de Luz" num modal com o leitor oficial
   Para ouvir a reflexão do dia sem sair do app
   Como utilizador do Terço
   Quero um botão que abre um modal com o leitor oficial da playlist do programa
 
-  # Fonte (Researchy, 29/12/2026): playlist oficial do YouTube da Rádio Educadora 90,9 FM (Pe. Alex Nogueira),
+  # Fonte (verificada em 29/12/2026): playlist oficial do YouTube da Rádio Educadora 90,9 FM (Pe. Alex Nogueira),
   # https://www.youtube.com/embed/videoseries?list=PLR2_aNz0I42gbmZ1txO8ZOJ52twAwALAE
   # A incorporação está permitida pelo dono. O app não guarda, não descarrega nem aloja o áudio.
-  # Decisão do Dante: rezar e ouvir não acontecem ao mesmo tempo. O modal tapa o ecrã todo,
+  # Rezar e ouvir não acontecem ao mesmo tempo. O modal tapa o ecrã todo,
   # usa os controlos normais do leitor, e fechá-lo a meio pára o áudio.
 
   Contexto:

@@ -1,78 +1,79 @@
 {
+  "versao_esquema": "0",
   "versao_conteudo": "0.1.0",
   "idioma": "pt-BR",
-  "fonte_geral": "Escrito pelo Dante no grupo Terço, 29/12/2026; gralhas e maiúsculas de Deus uniformizadas com o OK dele no mesmo dia",
+  "fonte_geral": "Escrito pelo autor do projeto em 29/12/2026; gralhas e maiúsculas revistas com o OK dele no mesmo dia.",
+  "nota_maiusculas": "Maiúscula a meio da frase (Vós, Vosso, Sua...) é reverência a Deus e à Mãe de Deus, de propósito; não corrigir.",
   "oracoes": [
     {
       "id": "credo",
       "titulo": "Credo",
       "licenca": "propria",
-      "fonte": "Dante, 29/12/2026",
+      "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Creio em Deus Pai Todo-Poderoso, criador do céu e da terra. E em Jesus Cristo, Seu único Filho Nosso Senhor, que foi concebido pelo poder do Espírito Santo, nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado, desceu à mansão dos mortos, ressuscitou ao terceiro dia, subiu aos Céus, está sentado à direita de Deus Pai Todo-poderoso, donde há de vir a julgar os vivos e os mortos.\nCreio no Espírito Santo. Na Santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém"
     },
     {
       "id": "pai-nosso",
       "titulo": "Pai-Nosso",
       "licenca": "propria",
-      "fonte": "Dante, 29/12/2026",
+      "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Pai nosso, que estais nos Céus, santificado seja o Vosso nome, venha a nós o Vosso reino, seja feita a Vossa vontade, assim na terra, como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
     },
     {
       "id": "ave-maria",
       "titulo": "Ave-Maria",
       "licenca": "propria",
-      "fonte": "Dante, 29/12/2026",
+      "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Ave Maria cheia de graça, o Senhor é convosco, bendita sois Vós entre as mulheres, e bendito é o fruto do Vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós pecadores, agora e na hora de nossa morte. Amém."
     },
     {
       "id": "gloria",
-      "titulo": "Glória ao Pai",
+      "titulo": "Glória",
       "licenca": "propria",
-      "fonte": "Dante, 29/12/2026",
+      "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Glória ao Pai, ao Filho e ao Espírito Santo. Assim como era no princípio, agora e sempre. Amém"
     },
     {
       "id": "oremos",
       "titulo": "Oremos",
       "licenca": "propria",
-      "fonte": "Dante, 29/12/2026",
+      "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Ó Deus, que instruístes os corações dos Vossos fiéis com a luz do Espírito Santo, fazei que apreciemos retamente todas as coisas segundo o mesmo Espírito e gozemos sempre da Sua consolação. Por Cristo, Senhor Nosso. Amém."
     },
     {
-      "id": "jaculatoria-fatima",
+      "id": "o-meu-jesus",
       "titulo": "Ó meu Jesus",
       "licenca": "propria",
-      "fonte": "Dante, 29/12/2026",
+      "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem de Vossa misericórdia. Amém."
     },
     {
       "id": "agradecimento",
       "titulo": "Agradecimento",
       "licenca": "propria",
-      "fonte": "Dante, 29/12/2026",
+      "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Infinitas graças Vos damos, Soberana Rainha, pelos benefícios que todos os dias recebemos de Vossas mãos liberais. Dignai-Vos agora e para sempre tomar-nos debaixo de Vosso poderoso amparo e para mais Vos suplicar Vos saudamos com uma Salve Rainha."
     },
     {
       "id": "salve-rainha",
       "titulo": "Salve Rainha",
       "licenca": "propria",
-      "fonte": "Dante, 29/12/2026",
+      "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Salve Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A Vós bradamos os degredados filhos de Eva. A Vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses Vossos olhos misericordiosos a nós volvei, e depois deste desterro mostrai-nos Jesus, bendito fruto do Vosso ventre, ó clemente, ó piedosa, ó doce e sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus. Para que sejamos dignos das promessas de Cristo. Amém."
     },
     {
       "id": "oferecimento",
       "titulo": "Oferecimento",
       "licenca": "propria",
-      "fonte": "Dante, 29/12/2026",
+      "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Divino Jesus, nós Vos oferecemos este terço que vamos rezar, meditando nos mistérios da Vossa Redenção. Concedei-nos, por intercessão da Virgem Maria, Mãe de Deus e nossa Mãe, as virtudes que nos são necessárias para bem rezá-lo e a graça de ganharmos as indulgências desta santa devoção."
     },
     {
       "id": "oracao-preparatoria",
       "titulo": "Oração preparatória",
       "licenca": "propria",
-      "fonte": "Dante, 29/12/2026",
+      "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Vinde, Espírito Santo, enchei os corações dos Vossos fiéis e acendei neles o fogo do Vosso amor. Enviai o Vosso Espírito e tudo será criado, e renovareis a face da terra."
     }
-  ],
-  "nota_maiusculas": "Maiúscula a meio da frase (Vós, Vosso, Sua...) é reverência a Deus e à Mãe de Deus, de propósito; não corrigir."
+  ]
 }

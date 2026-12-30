@@ -8,8 +8,10 @@ O projeto está no início. O primeiro passo é o terço guiado, a funcionar sem
 
 - `content/`: textos e dados da aplicação em JSON, fora do código. Para trocar um texto, troca-se o ficheiro.
 - `content/local/`: textos com licença pendente. Fica só na máquina de desenvolvimento e está fora do Git.
-- `spec/v0/features/`: cenários de aceitação em Gherkin.
-- `spec/v0/contratos/`: contratos JSON e a tabela dos mistérios por dia.
+- `spec/v0/escopo-mvp.md`: escopo e requisitos.
+- `spec/v0/features/`: cenários de aceitação em Gherkin. Os da primeira fatia têm a marca `@fatia-1`.
+- `spec/v0/contratos/`: contratos JSON do conteúdo.
+- `docs/adr/`: decisões de arquitetura.
 - `scripts/check-content.mjs`: verificação das licenças do conteúdo.
 
 ## Estado das licenças
@@ -19,7 +21,9 @@ Neste repositório só entra conteúdo próprio (`propria`) ou com autorização
 <!-- licencas:inicio -->
 | Conteúdo | Fonte ou titular | Pedido em | Estado | Ficheiro | Licença |
 | --- | --- | --- | --- | --- | --- |
-| oracoes | Dante, 29/12/2026 | — | propria | `content/oracoes.json` | — |
+| misterios | Rosarium Virginis Mariae, n. 38: https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html (e mais 4 no ficheiro) | — | propria | `content/misterios.json` | — |
+| oracoes | Escrito pelo autor do projeto, 29/12/2026 | — | propria | `content/oracoes.json` | — |
+| sequencias | Sequência escolhida pelo autor do projeto em 29/12/2026 | — | propria | `content/sequencias.json` | — |
 | Salmos da Bíblia Ave-Maria | Editora Ave-Maria | ainda não enviado | pendente | `content/local/salmos-avemaria.json` | — |
 | Textos da forma de Fátima copiados do santuário | Santuário de Fátima | ainda não enviado | pendente | `content/local/fatima.json` | — |
 <!-- licencas:fim -->

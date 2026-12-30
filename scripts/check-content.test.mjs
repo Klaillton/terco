@@ -60,6 +60,14 @@ test("ignora content/local/ mas rejeita se for adicionado ao Git", (t) => {
   assert.equal(r.run().status, 1);
 });
 
+test("rejeita texto fora de content/", (t) => {
+  const r = repo(t);
+  assert.equal(r.run("--write").status, 0);
+  fs.writeFileSync(path.join(r.dir, "antigo.json"), JSON.stringify({ oracoes: [{ texto: "x" }] }));
+  r.git("add", "antigo.json");
+  assert.equal(r.run().status, 1);
+});
+
 test("rejeita documentação desatualizada e content/ vazio", (t) => {
   const r = repo(t);
   assert.equal(r.run().status, 1);

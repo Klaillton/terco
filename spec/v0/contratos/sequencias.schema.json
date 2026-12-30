@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://terco.invalid/contratos/v0/sequencias.schema.json",
+  "title": "Terço — content/sequencias.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao_esquema",
+    "versao_conteudo",
+    "padrao",
+    "sequencias"
+  ],
+  "properties": {
+    "versao_esquema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "versao_conteudo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "padrao": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "titulo",
+          "passos",
+          "fonte",
+          "licenca"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passos": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "tipo",
+                    "dezena"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Estável entre versões e único na sequência; a sessão guarda este id"
+                    },
+                    "tipo": {
+                      "const": "anuncio"
+                    },
+                    "dezena": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "tipo",
+                    "oracao",
+                    "posicao"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Estável entre versões e único na sequência; a sessão guarda este id"
+                    },
+                    "tipo": {
+                      "const": "oracao"
+                    },
+                    "oracao": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "id em content/oracoes.json"
+                    },
+                    "posicao": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "conta": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "dezena": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5
+                    }
+                  }
+                }
+              ]
+            },
+            "minItems": 1
+          },
+          "fonte": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licenca": {
+            "enum": [
+              "pendente",
+              "autorizada",
+              "propria",
+              "negada"
+            ]
+          },
+          "url_licenca": {
+            "type": "string",
+            "format": "uri",
+            "description": "Obrigatório quando licenca = autorizada",
+            "pattern": "^https://"
+          },
+          "atribuicao": {
+            "type": "string",
+            "description": "Texto de atribuição exigido pela licença",
+            "minLength": 1
+          }
+        },
+        "if": {
+          "properties": {
+            "licenca": {
+              "const": "autorizada"
+            }
+          },
+          "required": [
+            "licenca"
+          ]
+        },
+        "then": {
+          "required": [
+            "url_licenca",
+            "atribuicao"
+          ]
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

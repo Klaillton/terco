@@ -1,10 +1,9 @@
 # language: pt
-# Sequência provisória (ver A1 em escopo-mvp.md).
+# Sequência aprovada em 29/12/2026: "proposta" em content/sequencias.json.
 # Fontes: https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html (n. 29–38)
 # https://www.vatican.va/special/rosary/documents/misteri_po.html
-# https://a12.com/santuario/reze-no-santuario/terco-virtual/gloriosos/
 
-@RF-01 @RF-02 @RF-03 @RF-05 @RF-11
+@fatia-1 @RF-01 @RF-02 @RF-03 @RF-05 @RF-11
 Funcionalidade: Terço guiado passo a passo
   Para rezar o terço ao meu ritmo
   Como pessoa que reza
@@ -42,7 +41,7 @@ Funcionalidade: Terço guiado passo a passo
     E que comecei um novo terço
     Quando avanço até ao anúncio da dezena <dezena>
     Então vejo "Dezena <dezena> de 5"
-    E vejo o anúncio "<misterio>"
+    E vejo o anúncio do mistério "<misterio>" de "content/misterios.json"
     E o contador mostra <antes> de 53 Ave-Marias concluídas
     Quando avanço 1 passo
     Então vejo "Pai-Nosso" na posição "<posicao>"
@@ -61,12 +60,12 @@ Funcionalidade: Terço guiado passo a passo
     Então vejo "<seguinte>"
 
     Exemplos:
-      | dezena | misterio                                       | posicao                         | antes | penultima | depois | seguinte              |
-      | 1      | Anunciação a Maria                             | Conta grande da dezena 1        | 3     | 12        | 13     | Anúncio da dezena 2   |
-      | 2      | Visitação de Nossa Senhora a sua prima Isabel  | Conta grande da dezena 2        | 13    | 22        | 23     | Anúncio da dezena 3   |
-      | 3      | Nascimento de Jesus                            | Conta grande da dezena 3        | 23    | 32        | 33     | Anúncio da dezena 4   |
-      | 4      | Apresentação do Menino Jesus no Templo         | Conta grande da dezena 4        | 33    | 42        | 43     | Anúncio da dezena 5   |
-      | 5      | Perda e encontro do Menino Jesus no Templo     | Conta grande da dezena 5        | 43    | 52        | 53     | Salve Rainha          |
+      | dezena | misterio  | posicao                         | antes | penultima | depois | seguinte              |
+      | 1      | gozosos-1 | Conta grande da dezena 1        | 3     | 12        | 13     | Anúncio da dezena 2   |
+      | 2      | gozosos-2 | Conta grande da dezena 2        | 13    | 22        | 23     | Anúncio da dezena 3   |
+      | 3      | gozosos-3 | Conta grande da dezena 3        | 23    | 32        | 33     | Anúncio da dezena 4   |
+      | 4      | gozosos-4 | Conta grande da dezena 4        | 33    | 42        | 43     | Anúncio da dezena 5   |
+      | 5      | gozosos-5 | Conta grande da dezena 5        | 43    | 52        | 53     | Salve Rainha          |
 
   @RF-02 @RF-05
   Cenário: Concluir um terço inteiro
@@ -93,13 +92,21 @@ Funcionalidade: Terço guiado passo a passo
   Cenário: Mostrar os textos com fonte
     Dado que comecei um novo terço
     Quando percorro todos os passos até à Salve Rainha
-    Então cada oração mostra exatamente o texto registado em "contratos/oracoes.json"
-    E cada mistério mostra exatamente o título registado em "contratos/misterios-por-dia.json"
-    E posso consultar o URL da fonte de cada oração e de cada mistério
+    Então cada oração mostra exatamente o texto registado em "content/oracoes.json"
+    E cada mistério mostra exatamente o título registado em "content/misterios.json"
+    E posso consultar a fonte de cada oração e de cada mistério
 
   @RF-11
-  Cenário: Não apresentar um texto não verificado como oração
-    Dado que uma oração de teste tem o estado "nao_verificado"
+  Cenário: Não inventar um texto em falta
+    Dado que um passo da sequência aponta para uma oração que não existe em "content/oracoes.json"
     Quando a aplicação mostra esse passo
-    Então mostra que o texto não está verificado
+    Então mostra que o texto não está disponível
     E não apresenta nenhum texto alternativo inventado
+
+  @RNF-04
+  Cenário: Acompanhar o terço com o leitor de ecrã
+    Dado que uso o leitor de ecrã do aparelho
+    E que estou num passo do terço
+    Quando avanço 1 passo
+    Então o leitor de ecrã anuncia o novo passo
+    E consigo ouvir o texto completo desse passo

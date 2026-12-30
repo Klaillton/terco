@@ -70,11 +70,19 @@ function walk(file, where, node, covered) {
   for (const [k, v] of Object.entries(node)) walk(file, `${where}.${k}`, v, nowCovered);
 }
 
+function hasText(node) {
+  if (Array.isArray(node)) return node.some(hasText);
+  if (!isObj(node)) return false;
+  return "texto" in node || "versiculos" in node || Object.values(node).some(hasText);
+}
+
 // Nada de content/local/ pode estar no índice do Git.
 const tracked = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean);
 for (const f of tracked) {
   if (f.toLowerCase().startsWith("content/local/") || f.toLowerCase() === "content/local") {
     fail(f, "content/local/ não pode estar no Git");
+  } else if (f.endsWith(".json") && f !== PEDIDOS && !f.startsWith("content/") && !f.endsWith(".schema.json") && fs.existsSync(f)) {
+    if (hasText(readJson(f))) fail(f, "conteúdo com `texto` ou `versiculos` fora de content/");
   }
 }
 try {
@@ -131,11 +139,19 @@ if (errors.length) {
 }
 
 const unique = [...new Map(units.map((u) => [JSON.stringify(u), u])).values()];
+// Uma linha por ficheiro e licença; as fontes de cada entrada ficam no próprio JSON.
+const rows = new Map();
+for (const u of unique) {
+  const key = JSON.stringify([u.file, u.licenca, u.url_licenca]);
+  const row = rows.get(key) ?? { ...u, extra: 0 };
+  if (rows.has(key)) row.extra++;
+  rows.set(key, row);
+}
 const link = (u) => (u.url_licenca ? `[licença](${u.url_licenca})` : "—");
 const table = [
   "| Conteúdo | Fonte ou titular | Pedido em | Estado | Ficheiro | Licença |",
   "| --- | --- | --- | --- | --- | --- |",
-  ...unique.map((u) => `| ${cell(path.basename(u.file, ".json"))} | ${cell(u.fonte)} | — | ${u.licenca} | \`${u.file}\` | ${link(u)} |`),
+  ...[...rows.values()].map((u) => `| ${cell(path.basename(u.file, ".json"))} | ${cell(u.fonte)}${u.extra ? ` (e mais ${u.extra} no ficheiro)` : ""} | — | ${u.licenca} | \`${u.file}\` | ${link(u)} |`),
   ...pedidos.map((p) => `| ${cell(p.texto)} | ${cell(p.titular)} | ${p.pedido_em ?? "ainda não enviado"} | ${p.estado} | \`${cell(p.ficheiro)}\` | — |`),
 ].join("\n");
 const newReadme = `${readme.slice(0, a + INICIO.length)}\n${table}\n${readme.slice(b)}`;

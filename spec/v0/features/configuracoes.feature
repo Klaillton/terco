@@ -1,11 +1,12 @@
 # language: pt
+@fatia-seguinte
 Funcionalidade: Página de configurações
   Para ajustar o terço sem mexer no código
   Como utilizador do Terço
   Quero uma página com as escolhas do app, cada uma com uma ajuda "?"
 
-  # Decisão do Dante (29/12/2026): todas as escolhas que não envolvem código vão para esta página.
-  # As opções são geradas a partir dos ficheiros em content/ (Challenge): sem ficheiro utilizável, a opção não aparece.
+  # Todas as escolhas que não envolvem código vão para esta página.
+  # As opções são geradas a partir dos ficheiros em content/: sem ficheiro utilizável, a opção não aparece.
   # Opções do MVP e valor por defeito:
   #   - Calendário litúrgico: CNBB (Brasil). Portugal só quando houver ficheiro.
   #   - Forma do terço: a proposta (Credo, Pai-Nosso, 3 Ave-Marias). Aparecida e Fátima só quando houver ficheiro.
