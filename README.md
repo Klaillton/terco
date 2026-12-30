@@ -50,6 +50,15 @@ git config core.hooksPath .githooks
 
 O CI repete a mesma verificação em cada push para `main` e em cada pull request.
 
+## Gauntlet
+
+O repositório usa o [ai-code-gauntlet](https://github.com/Klaillton/ai-code-gauntlet). As regras de trabalho e as aprovações estão em [ADOPT-STATUS.md](ADOPT-STATUS.md).
+
+```sh
+npm ci
+npm run verify
+```
+
 ## License
 
 Copyright (c) 2026 Klaillton Santos. All rights reserved.

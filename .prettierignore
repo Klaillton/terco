@@ -1,0 +1,22 @@
+node_modules
+coverage
+dist
+playwright-report
+test-results
+package-lock.json
+docs/generated
+gauntlet-report.json
+spec-sync-report.json
+no-cheat-report.json
+protect-specs-report.json
+mutation-report.json
+complexity-report.json
+dev-dist
+# Ficheiros gerados por scripts/check-content.mjs ou mantidos à mão.
+README.md
+content
+spec
+licencas-pedidos.json
+scripts/check-content.mjs
+scripts/check-content.test.mjs
+.github

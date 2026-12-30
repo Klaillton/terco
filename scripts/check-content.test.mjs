@@ -74,3 +74,14 @@ test("rejeita documentação desatualizada e content/ vazio", (t) => {
   fs.rmSync(path.join(r.dir, "content/oracoes.json"));
   assert.equal(r.run("--write").status, 1);
 });
+
+test("aceita tsconfig com comentários fora de content/", (t) => {
+  const r = repo(t);
+  assert.equal(r.run("--write").status, 0);
+  const cfg = path.join(r.dir, "tsconfig.json");
+  fs.writeFileSync(cfg, '{\n  // comentário\n  "compilerOptions": {}\n}');
+  r.git("add", "tsconfig.json");
+  assert.equal(r.run().status, 0);
+  fs.writeFileSync(cfg, '{ // comentário\n "texto": "x" }');
+  assert.equal(r.run().status, 1);
+});

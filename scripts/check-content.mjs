@@ -82,7 +82,12 @@ for (const f of tracked) {
   if (f.toLowerCase().startsWith("content/local/") || f.toLowerCase() === "content/local") {
     fail(f, "content/local/ não pode estar no Git");
   } else if (f.endsWith(".json") && f !== PEDIDOS && !f.startsWith("content/") && !f.endsWith(".schema.json") && fs.existsSync(f)) {
-    if (hasText(readJson(f))) fail(f, "conteúdo com `texto` ou `versiculos` fora de content/");
+    const raw = fs.readFileSync(f, "utf8");
+    let found;
+    try { found = hasText(JSON.parse(raw)); }
+    // Configs como tsconfig.json aceitam comentários; procura as chaves no texto bruto.
+    catch { found = /"(texto|versiculos)"\s*:/.test(raw); }
+    if (found) fail(f, "conteúdo com `texto` ou `versiculos` fora de content/");
   }
 }
 try {
