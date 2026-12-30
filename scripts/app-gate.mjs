@@ -10,6 +10,7 @@ const gates = {
   unit: [vitest, "run", "--coverage"],
   crap: [tsx, "scripts/crap.ts"],
   mutation: [tsx, "scripts/mutation.ts"],
+  build: ["node_modules/vite/bin/vite.js", "build"],
 };
 const pastas = ["dominio", "ui", "armazenamento", "homilia"];
 
@@ -46,6 +47,11 @@ for (const entry of src.length > 0 ? fs.readdirSync("src", { withFileTypes: true
 
 const dominio = listFiles("src/dominio").filter((f) => f.endsWith(".ts") && !f.endsWith(".d.ts"));
 if (dominio.length === 0) fail("há código, mas src/dominio/ não tem nenhum ficheiro .ts.");
+
+if (name === "build" && !fs.existsSync("index.html")) {
+  console.info("build: ainda não aplicável, não há index.html.");
+  process.exit(0);
+}
 
 const run = spawnSync(process.execPath, gates[name], { stdio: "inherit" });
 if (run.error) console.error(run.error);

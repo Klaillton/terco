@@ -14,7 +14,7 @@
   },
   "archBound": {
     "include": ["src/dominio"],
-    "forbidModules": ["virtual:pwa-register", "workbox-window"]
+    "forbidModules": ["virtual:pwa-register", "workbox-window", "vite-plugin-pwa"]
   },
   "crap": {
     "include": ["src/dominio"],
@@ -120,6 +120,11 @@
       "id": "mutation",
       "command": "npm",
       "args": ["run", "test:mutation"]
+    },
+    {
+      "id": "build",
+      "command": "node",
+      "args": ["scripts/app-gate.mjs", "build"]
     }
   ],
   "allowlist": [],

@@ -17,7 +17,9 @@ npm run verify
 - `unit`, `crap` e `mutation` ligam-se sozinhos com o primeiro ficheiro em `src/` ou `tests/` (`scripts/app-gate.mjs`). A partir daí falham se `src/dominio/` não tiver código ou se houver em `src/` outra pasta além de `dominio`, `ui`, `armazenamento` e `homilia`.
 - O primeiro PR de código tem de trazer lógica de domínio com comparações, contas ou booleanos, e os respetivos testes. Uma função que só consulta uma tabela não dá nada para a mutação alterar, e o gate falha. Inclui logo o `src/dominio/terco.ts`.
 - Limites no domínio: complexidade 10, cobertura 90% (ramos 70%), CRAP 8 e mutação 80%.
-- Não cries o projeto com `npm create vite`. Acrescenta o Vite ao `package.json` existente.
+- Não cries o projeto com `npm create vite`. O Vite já está configurado. Cria `index.html` na raiz com `<script type="module" src="/src/main.ts"></script>`.
+- `npm run dev` abre a aplicação para desenvolvimento. `npm run build` verifica o conteúdo e os tipos e gera `dist/`. `npm run preview` serve `dist/`, e só aí o service worker funciona. O `verify` passa a correr o build assim que existir `index.html`.
+- Regista o service worker em `src/main.ts` com `registerSW` de `virtual:pwa-register`. Os ícones vão em `public/icone-192.png` e `public/icone-512.png`.
 
 ## Aprovações
 

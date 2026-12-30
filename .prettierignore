@@ -17,7 +17,6 @@ README.md
 content
 spec
 licencas-pedidos.json
-docs/adr/ADR-0001-arquitetura-mvp.md
 scripts/check-content.mjs
 scripts/check-content.test.mjs
 .github

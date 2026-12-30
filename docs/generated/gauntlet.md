@@ -35,6 +35,7 @@ Built-in third step: `l0-config` (ADD-POLY) — every L0 gate (protect-specs, ho
 17. `unit` (enabled) — `npm run test:unit:coverage`
 18. `crap` (enabled) — `npm run crap`
 19. `mutation` (enabled) — `npm run test:mutation`
+20. `build` (enabled) — `node scripts/app-gate.mjs build`
 
 ## Allowlist
 
