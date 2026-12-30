@@ -11,24 +11,41 @@ const gates = {
   crap: [tsx, "scripts/crap.ts"],
   mutation: [tsx, "scripts/mutation.ts"],
 };
+const pastas = ["dominio", "ui", "armazenamento", "homilia"];
 
-const name = process.argv[2];
-if (!Object.hasOwn(gates, name)) {
-  console.error(`app-gate: gate desconhecido "${name}"`);
+function fail(message) {
+  console.error(`app-gate: ${message}`);
   process.exit(1);
 }
 
-function hasFiles(dir) {
-  if (!fs.existsSync(dir)) return false;
+function listFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir, { withFileTypes: true })
-    .some((e) => !e.isDirectory() || hasFiles(path.join(dir, e.name)));
+    .flatMap((e) =>
+      e.isDirectory() ? listFiles(path.join(dir, e.name)) : [path.join(dir, e.name)],
+    );
 }
 
-if (!["src", "tests"].some(hasFiles)) {
+const name = process.argv[2];
+if (!Object.hasOwn(gates, name)) fail(`gate desconhecido "${name}"`);
+
+const src = listFiles("src");
+if (src.length === 0 && listFiles("tests").length === 0) {
   console.info(`${name}: ainda não aplicável, não há código em src/ nem em tests/.`);
   process.exit(0);
 }
+
+for (const entry of src.length > 0 ? fs.readdirSync("src", { withFileTypes: true }) : []) {
+  if (entry.isDirectory() && !pastas.includes(entry.name)) {
+    fail(
+      `pasta src/${entry.name}/ fora do combinado. Usa ${pastas.map((p) => `src/${p}/`).join(", ")}.`,
+    );
+  }
+}
+
+const dominio = listFiles("src/dominio").filter((f) => f.endsWith(".ts") && !f.endsWith(".d.ts"));
+if (dominio.length === 0) fail("há código, mas src/dominio/ não tem nenhum ficheiro .ts.");
 
 const run = spawnSync(process.execPath, gates[name], { stdio: "inherit" });
 if (run.error) console.error(run.error);

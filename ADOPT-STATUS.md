@@ -14,7 +14,8 @@ npm run verify
 - O domínio não importa de `src/ui`, `src/armazenamento`, `src/homilia` nem `src/main`, e não usa DOM, armazenamento nem a hora atual.
 - Cada PR que mexe em `src/` traz um ficheiro em `docs/holes-review/` com as secções `## Ambiguities`, `## Contradictions`, `## Missing AC` e `## Unhappy/edge`, todas preenchidas.
 - Se mudares `gauntlet.config.json`, corre `npm run docs:generate` e inclui `docs/generated/` no PR.
-- `unit`, `crap` e `mutation` ligam-se sozinhos com o primeiro ficheiro em `src/` ou `tests/` (`scripts/app-gate.mjs`). Esse primeiro PR tem de trazer código de domínio com lógica e os respetivos testes.
+- `unit`, `crap` e `mutation` ligam-se sozinhos com o primeiro ficheiro em `src/` ou `tests/` (`scripts/app-gate.mjs`). A partir daí falham se `src/dominio/` não tiver código ou se houver em `src/` outra pasta além de `dominio`, `ui`, `armazenamento` e `homilia`.
+- O primeiro PR de código tem de trazer lógica de domínio com comparações, contas ou booleanos, e os respetivos testes. Uma função que só consulta uma tabela não dá nada para a mutação alterar, e o gate falha. Inclui logo o `src/dominio/terco.ts`.
 - Limites no domínio: complexidade 10, cobertura 90% (ramos 70%), CRAP 8 e mutação 80%.
 - Não cries o projeto com `npm create vite`. Acrescenta o Vite ao `package.json` existente.
 
