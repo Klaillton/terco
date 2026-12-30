@@ -1,0 +1,50 @@
+{
+  "name": "terco",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "content": "node scripts/check-content.mjs",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:unit:coverage": "node scripts/app-gate.mjs unit",
+    "crap": "node scripts/app-gate.mjs crap",
+    "test:mutation": "node scripts/app-gate.mjs mutation",
+    "complexity": "tsx scripts/complexity.ts",
+    "arch-bound": "tsx scripts/arch-bound.ts",
+    "spec-sync": "tsx scripts/spec-sync.ts",
+    "no-cheat": "tsx scripts/no-cheat.ts",
+    "protect-specs": "tsx scripts/protect-specs.ts",
+    "deps-lock": "tsx scripts/deps-lock.ts",
+    "holes-review": "tsx scripts/holes-review.ts",
+    "secrets-scan": "tsx scripts/secrets-scan.ts",
+    "docs:generate": "tsx scripts/generate-docs.ts",
+    "docs:check": "tsx scripts/check-docs-fresh.ts",
+    "verify": "tsx scripts/verify.ts",
+    "adr-lint": "tsx scripts/adr-lint.ts",
+    "sdd-presence": "tsx scripts/sdd-presence.ts",
+    "spec-code": "tsx scripts/spec-code.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.13.10",
+    "@vitest/coverage-v8": "^5.0.0",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "js-yaml": "^4.3.2",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^5.0.0"
+  }
+}

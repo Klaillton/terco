@@ -1,0 +1,143 @@
+{
+  "name": "terco",
+  "stack": "npm",
+  "strictness": "lenient",
+  "allowSpecEdit": false,
+  "allowDepsEdit": false,
+  "sdd": {
+    "domainDir": "src/dominio",
+    "unitDir": "tests/unit"
+  },
+  "complexity": {
+    "include": ["src/dominio"],
+    "max": 10
+  },
+  "archBound": {
+    "include": ["src/dominio"],
+    "forbidModules": ["virtual:pwa-register", "workbox-window"]
+  },
+  "crap": {
+    "include": ["src/dominio"],
+    "max": 8
+  },
+  "mutation": {
+    "include": ["src/dominio"],
+    "threshold": 80,
+    "timeoutMs": 90000
+  },
+  "gates": [
+    {
+      "id": "format",
+      "command": "npm",
+      "args": ["run", "format"]
+    },
+    {
+      "id": "lint",
+      "command": "npm",
+      "args": ["run", "lint"]
+    },
+    {
+      "id": "typecheck",
+      "command": "npm",
+      "args": ["run", "typecheck"]
+    },
+    {
+      "id": "content",
+      "command": "npm",
+      "args": ["run", "content"]
+    },
+    {
+      "id": "complexity",
+      "command": "npm",
+      "args": ["run", "complexity"]
+    },
+    {
+      "id": "arch-bound",
+      "command": "npm",
+      "args": ["run", "arch-bound"]
+    },
+    {
+      "id": "protect-specs",
+      "command": "npm",
+      "args": ["run", "protect-specs"]
+    },
+    {
+      "id": "deps-lock",
+      "command": "npm",
+      "args": ["run", "deps-lock"]
+    },
+    {
+      "id": "holes-review",
+      "command": "npm",
+      "args": ["run", "holes-review"]
+    },
+    {
+      "id": "spec-code",
+      "command": "npm",
+      "args": ["run", "spec-code"]
+    },
+    {
+      "id": "adr-lint",
+      "command": "npm",
+      "args": ["run", "adr-lint"]
+    },
+    {
+      "id": "sdd-presence",
+      "command": "npm",
+      "args": ["run", "sdd-presence"]
+    },
+    {
+      "id": "secrets-scan",
+      "command": "npm",
+      "args": ["run", "secrets-scan"]
+    },
+    {
+      "id": "no-cheat",
+      "command": "npm",
+      "args": ["run", "no-cheat"]
+    },
+    {
+      "id": "spec-sync",
+      "command": "npm",
+      "args": ["run", "spec-sync"]
+    },
+    {
+      "id": "docs",
+      "command": "npm",
+      "args": ["run", "docs:check"]
+    },
+    {
+      "id": "unit",
+      "command": "npm",
+      "args": ["run", "test:unit:coverage"]
+    },
+    {
+      "id": "crap",
+      "command": "npm",
+      "args": ["run", "crap"]
+    },
+    {
+      "id": "mutation",
+      "command": "npm",
+      "args": ["run", "test:mutation"]
+    }
+  ],
+  "allowlist": [],
+  "agent": {
+    "protectedGlobs": ["spec/**", "docs/sdd/**"],
+    "maxVerifyCycles": 5
+  },
+  "allowHolesReviewSkip": false,
+  "holesReview": {
+    "implementationGlobs": ["src/**"],
+    "artifactGlob": "docs/holes-review/**/*.md"
+  },
+  "adrLint": {
+    "glob": "docs/adr/**/*.md"
+  },
+  "allowSpecCodeSkip": false,
+  "specCode": {
+    "implementationGlobs": ["src/**"],
+    "specGlobs": ["spec/**", "docs/holes-review/**/*.md"]
+  }
+}
