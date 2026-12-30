@@ -1,7 +1,5 @@
 # language: pt
 # Sequência aprovada em 29/12/2026: "proposta" em content/sequencias.json.
-# Fontes: https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html (n. 29–38)
-# https://www.vatican.va/special/rosary/documents/misteri_po.html
 
 @fatia-1 @RF-01 @RF-02 @RF-03 @RF-05 @RF-11
 Funcionalidade: Terço guiado passo a passo
@@ -89,12 +87,11 @@ Funcionalidade: Terço guiado passo a passo
     # A duração de 5 minutos é apenas um tempo de teste, não uma regra de oração.
 
   @RF-11
-  Cenário: Mostrar os textos com fonte
+  Cenário: Mostrar os textos tal como estão
     Dado que comecei um novo terço
     Quando percorro todos os passos até à Salve Rainha
     Então cada oração mostra exatamente o texto registado em "content/oracoes.json"
     E cada mistério mostra exatamente o título registado em "content/misterios.json"
-    E posso consultar a fonte de cada oração e de cada mistério
 
   @RF-11
   Cenário: Não inventar um texto em falta

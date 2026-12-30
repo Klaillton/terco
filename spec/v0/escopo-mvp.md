@@ -36,14 +36,14 @@ Rezar todos os dias o terço católico no telemóvel, seguindo todas as etapas e
 | Início | Pai-Nosso | Conta grande inicial |
 | Início | 3 Ave-Marias, uma por passo | Contas pequenas iniciais 1, 2 e 3 |
 | Início | Glória | Mantém a conta pequena inicial 3 |
-| Dezenas 1 a 5, por esta ordem | Anúncio do mistério → Pai-Nosso | Anúncio sem nova conta; Pai-Nosso na conta grande da dezena. Na 1.ª dezena o Terço Virtual de Aparecida usa a medalha para esta posição |
+| Dezenas 1 a 5, por esta ordem | Anúncio do mistério → Pai-Nosso | Anúncio sem nova conta; Pai-Nosso na conta grande da dezena |
 | Cada dezena | 10 Ave-Marias, uma por passo | Contas pequenas 1 a 10 da dezena |
 | Cada dezena | Glória → Ó meu Jesus | Mantém a 10.ª conta pequena da dezena |
 | Final | Salve Rainha | Mantém a 10.ª conta pequena da 5.ª dezena |
 
 Total: 7 passos iniciais + 5 × 14 passos das dezenas + 1 passo final = **78 passos**. São 53 Ave-Marias (3 + 50) e 6 Pai-Nossos (1 + 5).
 
-O anúncio do mistério é um passo separado e não faz avançar a contagem. Como convenção de interface proposta, cada anúncio mostra «Anúncio do mistério» e não corresponde a uma nova conta. A posição mostrada durante o anúncio, o Glória inicial e a Salve Rainha é uma decisão de interface, não uma indicação das fontes.
+O anúncio do mistério é um passo separado e não faz avançar a contagem. Como convenção de interface proposta, cada anúncio mostra «Anúncio do mistério» e não corresponde a uma nova conta. A posição mostrada durante o anúncio, o Glória inicial e a Salve Rainha é uma decisão de interface.
 
 ## Requisitos funcionais
 
@@ -57,7 +57,7 @@ O anúncio do mistério é um passo separado e não faz avançar a contagem. Com
 - **RF-08 — Mistérios do dia:** usa os dados de `content/misterios.json` (tabela `por_dia`) e a data e o fuso horário locais do aparelho, mesmo sem rede. Fora de uma sessão em curso, o ecrã inicial atualiza-se à meia-noite local e quando o utilizador regressa à aplicação ou altera o fuso horário.
 - **RF-09 — Sessão que passa a meia-noite:** a sessão iniciada mantém os mistérios do momento em que começou, incluindo ao ser retomada noutro dia. Ao concluir, o ecrã inicial mostra os mistérios do dia atual.
 - **RF-10 — Instalação:** a aplicação pode ser instalada no telemóvel quando o sistema e o navegador o permitem, com o nome «Terço» e um ícone, e abre em modo de aplicação. Também se pode rezar no navegador sem instalar. Se a instalação automática não estiver disponível, a aplicação não impede a oração.
-- **RF-11 — Fidelidade do conteúdo:** a aplicação mostra os textos tal como estão nos dados, com indicação acessível das fontes. Não inventa texto para uma oração em falta; o MVP não é dado como concluído enquanto faltar ou estiver por aprovar algum texto usado.
+- **RF-11 — Fidelidade do conteúdo:** a aplicação mostra os textos tal como estão nos dados. Não inventa texto para uma oração em falta; o MVP não é dado como concluído enquanto faltar ou estiver por aprovar algum texto usado.
 
 ## Requisitos não funcionais
 
@@ -73,10 +73,10 @@ O anúncio do mistério é um passo separado e não faz avançar a contagem. Com
 - Todos os textos vivem em `content/`, um ficheiro por tipo, nunca no código. O código só conhece ids.
 - `fonte` e `licenca` (`pendente`, `autorizada`, `propria` ou `negada`) declaram-se no ficheiro ou em cada entrada, conforme o schema. `url_licenca` (https) e `atribuicao` são obrigatórios quando a licença é `autorizada`.
 - O que for `pendente` fica em `content/local/`, fora do Git. Os pedidos ficam registados em `licencas-pedidos.json`, só com metadados, para a tabela do README. O deploy público só leva `autorizada` ou `propria`.
-- `propria` cobre também factos e designações usuais sem proteção, como a tabela dos dias e os títulos curtos dos mistérios. A fonte mantém-se em `fonte`. Isto não cobre trechos bíblicos nem meditações.
+- `propria` cobre também factos e designações usuais sem proteção, como a tabela dos dias e os títulos curtos dos mistérios. Em `fonte` fica "Tradição católica", sem links de referência. Isto não cobre trechos bíblicos nem meditações.
 - Só se aceitam licenças de atribuição (como CC BY ou MIT). Ficam de fora as licenças share-alike.
 - As orações foram escritas pelo autor. As maiúsculas de reverência a Deus e à Mãe de Deus são intencionais.
-- Oferecimento, Agradecimento, Oração preparatória e Oremos já estão em `content/oracoes.json`, mas nenhuma sequência os usa por agora.
+- Sinal da Santa Cruz, Oferecimento, Agradecimento, Oração preparatória e Oremos já estão em `content/oracoes.json`, mas nenhuma sequência os usa por agora.
 
 ## Critérios de aceitação
 
@@ -90,8 +90,7 @@ O anúncio do mistério é um passo separado e não faz avançar a contagem. Com
 
 ## Em aberto
 
-- Texto do Sinal da Cruz (`sinal-da-cruz`), o primeiro passo da sequência.
 - Telemóveis e navegadores alvo (Android, iPhone ou ambos).
-- Posição da Oração preparatória e do Oremos, e as sequências alternativas.
+- Posição do Sinal da Santa Cruz, da Oração preparatória e do Oremos, e as sequências alternativas.
 - Se o leitor da homilia funciona no app instalado no iPhone (não verificado).
 - Ficheiros ainda por criar: `salmos.json`, `liturgia-AAAA.json` e `numeracao-salmos.json`.

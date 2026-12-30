@@ -1,7 +1,4 @@
 # language: pt
-# Fontes:
-# https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html (n. 38)
-# https://www.vatican.va/special/rosary/documents/misteri_po.html
 
 @fatia-1 @RF-01 @RF-08 @RF-09
 Funcionalidade: Mistérios do dia

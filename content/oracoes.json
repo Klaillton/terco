@@ -1,10 +1,17 @@
 {
   "versao_esquema": "0",
-  "versao_conteudo": "0.1.0",
+  "versao_conteudo": "0.2.0",
   "idioma": "pt-BR",
-  "fonte_geral": "Escrito pelo autor do projeto em 29/12/2026; gralhas e maiúsculas revistas com o OK dele no mesmo dia.",
+  "fonte_geral": "Escrito pelo autor do projeto em 29 e 30/12/2026; gralhas e maiúsculas revistas com o OK dele.",
   "nota_maiusculas": "Maiúscula a meio da frase (Vós, Vosso, Sua...) é reverência a Deus e à Mãe de Deus, de propósito; não corrigir.",
   "oracoes": [
+    {
+      "id": "sinal-da-cruz",
+      "titulo": "Sinal da Cruz",
+      "licenca": "propria",
+      "fonte": "Escrito pelo autor do projeto, 30/12/2026",
+      "texto": "Em nome do Pai, do Filho e do Espírito Santo."
+    },
     {
       "id": "credo",
       "titulo": "Credo",
@@ -74,6 +81,13 @@
       "licenca": "propria",
       "fonte": "Escrito pelo autor do projeto, 29/12/2026",
       "texto": "Vinde, Espírito Santo, enchei os corações dos Vossos fiéis e acendei neles o fogo do Vosso amor. Enviai o Vosso Espírito e tudo será criado, e renovareis a face da terra."
+    },
+    {
+      "id": "sinal-da-santa-cruz",
+      "titulo": "Sinal da Santa Cruz",
+      "licenca": "propria",
+      "fonte": "Escrito pelo autor do projeto, 30/12/2026",
+      "texto": "Pelo sinal da Santa Cruz, livra-nos Deus, dos nossos inimigos."
     }
   ]
 }

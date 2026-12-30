@@ -21,8 +21,8 @@ Neste repositório só entra conteúdo próprio (`propria`) ou com autorização
 <!-- licencas:inicio -->
 | Conteúdo | Fonte ou titular | Pedido em | Estado | Ficheiro | Licença |
 | --- | --- | --- | --- | --- | --- |
-| misterios | Rosarium Virginis Mariae, n. 38: https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html (e mais 4 no ficheiro) | — | propria | `content/misterios.json` | — |
-| oracoes | Escrito pelo autor do projeto, 29/12/2026 | — | propria | `content/oracoes.json` | — |
+| misterios | Tradição católica | — | propria | `content/misterios.json` | — |
+| oracoes | Escrito pelo autor do projeto, 30/12/2026 (e mais 1 no ficheiro) | — | propria | `content/oracoes.json` | — |
 | sequencias | Sequência escolhida pelo autor do projeto em 29/12/2026 | — | propria | `content/sequencias.json` | — |
 | Salmos da Bíblia Ave-Maria | Editora Ave-Maria | ainda não enviado | pendente | `content/local/salmos-avemaria.json` | — |
 | Textos da forma de Fátima copiados do santuário | Santuário de Fátima | ainda não enviado | pendente | `content/local/fatima.json` | — |
