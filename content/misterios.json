@@ -1,0 +1,190 @@
+{
+  "versao_esquema": "0",
+  "versao_conteudo": "0.2.0",
+  "idioma": "pt",
+  "fonte": "Tradição católica",
+  "licenca": "propria",
+  "por_dia": {
+    "segunda": "gozosos",
+    "terca": "dolorosos",
+    "quarta": "gloriosos",
+    "quinta": "luminosos",
+    "sexta": "dolorosos",
+    "sabado": "gozosos",
+    "domingo": "gloriosos"
+  },
+  "conjuntos": [
+    {
+      "id": "gozosos",
+      "titulo": "Mistérios Gozosos",
+      "fonte": "Tradição católica",
+      "licenca": "propria",
+      "misterios": [
+        {
+          "id": "gozosos-1",
+          "ordem": 1,
+          "texto": "Anunciação a Maria",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "gozosos-2",
+          "ordem": 2,
+          "texto": "Visitação de Nossa Senhora a sua prima Isabel",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "gozosos-3",
+          "ordem": 3,
+          "texto": "Nascimento de Jesus",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "gozosos-4",
+          "ordem": 4,
+          "texto": "Apresentação do Menino Jesus no Templo",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "gozosos-5",
+          "ordem": 5,
+          "texto": "Perda e encontro do Menino Jesus no Templo",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        }
+      ]
+    },
+    {
+      "id": "dolorosos",
+      "titulo": "Mistérios Dolorosos",
+      "fonte": "Tradição católica",
+      "licenca": "propria",
+      "misterios": [
+        {
+          "id": "dolorosos-1",
+          "ordem": 1,
+          "texto": "Agonia de Jesus no Horto",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "dolorosos-2",
+          "ordem": 2,
+          "texto": "Flagelação de Jesus",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "dolorosos-3",
+          "ordem": 3,
+          "texto": "Coroação de Espinhos",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "dolorosos-4",
+          "ordem": 4,
+          "texto": "Jesus carregando a cruz no caminho do Calvário",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "dolorosos-5",
+          "ordem": 5,
+          "texto": "Crucifixão e morte de Jesus",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        }
+      ]
+    },
+    {
+      "id": "gloriosos",
+      "titulo": "Mistérios Gloriosos",
+      "fonte": "Tradição católica",
+      "licenca": "propria",
+      "misterios": [
+        {
+          "id": "gloriosos-1",
+          "ordem": 1,
+          "texto": "Ressurreição de Jesus",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "gloriosos-2",
+          "ordem": 2,
+          "texto": "Ascensão de Jesus ao Céu",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "gloriosos-3",
+          "ordem": 3,
+          "texto": "Vinda do Espírito Santo sobre os Apóstolos",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "gloriosos-4",
+          "ordem": 4,
+          "texto": "Assunção de Maria",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "gloriosos-5",
+          "ordem": 5,
+          "texto": "Coroação de Maria no Céu",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        }
+      ]
+    },
+    {
+      "id": "luminosos",
+      "titulo": "Mistérios Luminosos",
+      "fonte": "Tradição católica",
+      "licenca": "propria",
+      "misterios": [
+        {
+          "id": "luminosos-1",
+          "ordem": 1,
+          "texto": "Batismo de Jesus no rio Jordão",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "luminosos-2",
+          "ordem": 2,
+          "texto": "Autorrevelação de Jesus nas Bodas de Caná",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "luminosos-3",
+          "ordem": 3,
+          "texto": "Anúncio do Reino de Deus",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "luminosos-4",
+          "ordem": 4,
+          "texto": "Transfiguração de Jesus",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        },
+        {
+          "id": "luminosos-5",
+          "ordem": 5,
+          "texto": "Instituição da Eucaristia",
+          "fonte": "Tradição católica",
+          "licenca": "propria"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://terco.invalid/contratos/v0/oracoes.schema.json",
+  "title": "Terço — content/oracoes.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao_esquema",
+    "versao_conteudo",
+    "idioma",
+    "oracoes"
+  ],
+  "properties": {
+    "versao_esquema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "versao_conteudo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idioma": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fonte_geral": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nota_maiusculas": {
+      "type": "string",
+      "minLength": 1
+    },
+    "oracoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "titulo",
+          "texto",
+          "fonte",
+          "licenca"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fonte": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licenca": {
+            "enum": [
+              "pendente",
+              "autorizada",
+              "propria",
+              "negada"
+            ]
+          },
+          "url_licenca": {
+            "type": "string",
+            "format": "uri",
+            "description": "Obrigatório quando licenca = autorizada",
+            "pattern": "^https://"
+          },
+          "atribuicao": {
+            "type": "string",
+            "description": "Texto de atribuição exigido pela licença",
+            "minLength": 1
+          }
+        },
+        "if": {
+          "properties": {
+            "licenca": {
+              "const": "autorizada"
+            }
+          },
+          "required": [
+            "licenca"
+          ]
+        },
+        "then": {
+          "required": [
+            "url_licenca",
+            "atribuicao"
+          ]
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

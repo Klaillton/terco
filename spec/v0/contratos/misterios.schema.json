@@ -1,29 +1,192 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://terco.invalid/contratos/v0/misterios.schema.json",
-  "title": "Terço — mistérios por dia da semana (v0)",
-  "description": "Contrato de dados dos mistérios. O $id é apenas um identificador técnico, não uma fonte.",
+  "title": "Terço — content/misterios.json",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "versao_esquema",
     "versao_conteudo",
     "idioma",
-    "por_dia",
-    "fontes_distribuicao",
-    "adaptacoes_liturgicas",
-    "conjuntos"
+    "conjuntos",
+    "fonte",
+    "licenca",
+    "por_dia"
   ],
   "properties": {
     "versao_esquema": {
-      "const": "0"
+      "type": "string",
+      "minLength": 1
     },
     "versao_conteudo": {
       "type": "string",
       "minLength": 1
     },
     "idioma": {
-      "const": "pt"
+      "type": "string",
+      "minLength": 1
+    },
+    "conjuntos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "titulo",
+          "misterios",
+          "fonte",
+          "licenca"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "gozosos",
+              "dolorosos",
+              "gloriosos",
+              "luminosos"
+            ]
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "misterios": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "ordem",
+                "texto",
+                "fonte",
+                "licenca"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ordem": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "texto": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fonte": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "licenca": {
+                  "enum": [
+                    "pendente",
+                    "autorizada",
+                    "propria",
+                    "negada"
+                  ]
+                },
+                "url_licenca": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Obrigatório quando licenca = autorizada",
+                  "pattern": "^https://"
+                },
+                "atribuicao": {
+                  "type": "string",
+                  "description": "Texto de atribuição exigido pela licença",
+                  "minLength": 1
+                }
+              },
+              "if": {
+                "properties": {
+                  "licenca": {
+                    "const": "autorizada"
+                  }
+                },
+                "required": [
+                  "licenca"
+                ]
+              },
+              "then": {
+                "required": [
+                  "url_licenca",
+                  "atribuicao"
+                ]
+              }
+            },
+            "minItems": 5,
+            "maxItems": 5
+          },
+          "fonte": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licenca": {
+            "enum": [
+              "pendente",
+              "autorizada",
+              "propria",
+              "negada"
+            ]
+          },
+          "url_licenca": {
+            "type": "string",
+            "format": "uri",
+            "description": "Obrigatório quando licenca = autorizada",
+            "pattern": "^https://"
+          },
+          "atribuicao": {
+            "type": "string",
+            "description": "Texto de atribuição exigido pela licença",
+            "minLength": 1
+          }
+        },
+        "if": {
+          "properties": {
+            "licenca": {
+              "const": "autorizada"
+            }
+          },
+          "required": [
+            "licenca"
+          ]
+        },
+        "then": {
+          "required": [
+            "url_licenca",
+            "atribuicao"
+          ]
+        }
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "fonte": {
+      "type": "string",
+      "minLength": 1
+    },
+    "licenca": {
+      "enum": [
+        "pendente",
+        "autorizada",
+        "propria",
+        "negada"
+      ]
+    },
+    "url_licenca": {
+      "type": "string",
+      "format": "uri",
+      "description": "Obrigatório quando licenca = autorizada",
+      "pattern": "^https://"
+    },
+    "atribuicao": {
+      "type": "string",
+      "description": "Texto de atribuição exigido pela licença",
+      "minLength": 1
     },
     "por_dia": {
       "type": "object",
@@ -39,597 +202,78 @@
       ],
       "properties": {
         "segunda": {
-          "const": "gozosos"
+          "enum": [
+            "gozosos",
+            "dolorosos",
+            "gloriosos",
+            "luminosos"
+          ]
         },
         "terca": {
-          "const": "dolorosos"
+          "enum": [
+            "gozosos",
+            "dolorosos",
+            "gloriosos",
+            "luminosos"
+          ]
         },
         "quarta": {
-          "const": "gloriosos"
+          "enum": [
+            "gozosos",
+            "dolorosos",
+            "gloriosos",
+            "luminosos"
+          ]
         },
         "quinta": {
-          "const": "luminosos"
+          "enum": [
+            "gozosos",
+            "dolorosos",
+            "gloriosos",
+            "luminosos"
+          ]
         },
         "sexta": {
-          "const": "dolorosos"
+          "enum": [
+            "gozosos",
+            "dolorosos",
+            "gloriosos",
+            "luminosos"
+          ]
         },
         "sabado": {
-          "const": "gozosos"
+          "enum": [
+            "gozosos",
+            "dolorosos",
+            "gloriosos",
+            "luminosos"
+          ]
         },
         "domingo": {
-          "const": "gloriosos"
-        }
-      }
-    },
-    "fontes_distribuicao": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/fonte"
-      }
-    },
-    "adaptacoes_liturgicas": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "estado",
-        "nota"
-      ],
-      "properties": {
-        "estado": {
-          "const": "não verificado"
-        },
-        "nota": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
-    },
-    "conjuntos": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "gozosos",
-        "dolorosos",
-        "gloriosos",
-        "luminosos"
-      ],
-      "properties": {
-        "gozosos": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "nome",
-            "misterios"
-          ],
-          "properties": {
-            "nome": {
-              "const": "Mistérios Gozosos"
-            },
-            "misterios": {
-              "type": "array",
-              "minItems": 5,
-              "maxItems": 5,
-              "uniqueItems": true,
-              "prefixItems": [
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "gozosos-1"
-                        },
-                        "ordem": {
-                          "const": 1
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "gozosos-2"
-                        },
-                        "ordem": {
-                          "const": 2
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "gozosos-3"
-                        },
-                        "ordem": {
-                          "const": 3
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "gozosos-4"
-                        },
-                        "ordem": {
-                          "const": 4
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "gozosos-5"
-                        },
-                        "ordem": {
-                          "const": 5
-                        }
-                      }
-                    }
-                  ]
-                }
-              ],
-              "items": false
-            }
-          }
-        },
-        "dolorosos": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "nome",
-            "misterios"
-          ],
-          "properties": {
-            "nome": {
-              "const": "Mistérios Dolorosos"
-            },
-            "misterios": {
-              "type": "array",
-              "minItems": 5,
-              "maxItems": 5,
-              "uniqueItems": true,
-              "prefixItems": [
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "dolorosos-1"
-                        },
-                        "ordem": {
-                          "const": 1
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "dolorosos-2"
-                        },
-                        "ordem": {
-                          "const": 2
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "dolorosos-3"
-                        },
-                        "ordem": {
-                          "const": 3
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "dolorosos-4"
-                        },
-                        "ordem": {
-                          "const": 4
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "dolorosos-5"
-                        },
-                        "ordem": {
-                          "const": 5
-                        }
-                      }
-                    }
-                  ]
-                }
-              ],
-              "items": false
-            }
-          }
-        },
-        "gloriosos": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "nome",
-            "misterios"
-          ],
-          "properties": {
-            "nome": {
-              "const": "Mistérios Gloriosos"
-            },
-            "misterios": {
-              "type": "array",
-              "minItems": 5,
-              "maxItems": 5,
-              "uniqueItems": true,
-              "prefixItems": [
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "gloriosos-1"
-                        },
-                        "ordem": {
-                          "const": 1
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "gloriosos-2"
-                        },
-                        "ordem": {
-                          "const": 2
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "gloriosos-3"
-                        },
-                        "ordem": {
-                          "const": 3
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "gloriosos-4"
-                        },
-                        "ordem": {
-                          "const": 4
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "gloriosos-5"
-                        },
-                        "ordem": {
-                          "const": 5
-                        }
-                      }
-                    }
-                  ]
-                }
-              ],
-              "items": false
-            }
-          }
-        },
-        "luminosos": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "nome",
-            "misterios"
-          ],
-          "properties": {
-            "nome": {
-              "const": "Mistérios Luminosos"
-            },
-            "misterios": {
-              "type": "array",
-              "minItems": 5,
-              "maxItems": 5,
-              "uniqueItems": true,
-              "prefixItems": [
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "luminosos-1"
-                        },
-                        "ordem": {
-                          "const": 1
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "luminosos-2"
-                        },
-                        "ordem": {
-                          "const": 2
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "luminosos-3"
-                        },
-                        "ordem": {
-                          "const": 3
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "luminosos-4"
-                        },
-                        "ordem": {
-                          "const": 4
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/misterio"
-                    },
-                    {
-                      "properties": {
-                        "id": {
-                          "const": "luminosos-5"
-                        },
-                        "ordem": {
-                          "const": 5
-                        }
-                      }
-                    }
-                  ]
-                }
-              ],
-              "items": false
-            }
-          }
+          "enum": [
+            "gozosos",
+            "dolorosos",
+            "gloriosos",
+            "luminosos"
+          ]
         }
       }
     }
   },
-  "$defs": {
-    "fonte": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "url",
-        "referencia",
-        "consultada_em"
-      ],
-      "properties": {
-        "url": {
-          "type": "string",
-          "format": "uri",
-          "pattern": "^https://"
-        },
-        "referencia": {
-          "type": "string",
-          "minLength": 1
-        },
-        "consultada_em": {
-          "type": "string",
-          "format": "date"
-        }
+  "if": {
+    "properties": {
+      "licenca": {
+        "const": "autorizada"
       }
     },
-    "misterio": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "ordem",
-        "titulo",
-        "estado",
-        "fonte"
-      ],
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "ordem": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 5
-        },
-        "titulo": {
-          "type": "string",
-          "minLength": 1
-        },
-        "estado": {
-          "enum": [
-            "verificado",
-            "nao_verificado"
-          ]
-        },
-        "fonte": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/fonte"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "estado": {
-                "const": "verificado"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "fonte": {
-                "$ref": "#/$defs/fonte"
-              },
-              "titulo": {
-                "not": {
-                  "const": "não verificado — fonte a confirmar"
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "estado": {
-                "const": "nao_verificado"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "titulo": {
-                "const": "não verificado — fonte a confirmar"
-              }
-            }
-          }
-        }
-      ]
-    }
+    "required": [
+      "licenca"
+    ]
+  },
+  "then": {
+    "required": [
+      "url_licenca",
+      "atribuicao"
+    ]
   }
 }

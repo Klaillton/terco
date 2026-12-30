@@ -1,5 +1,5 @@
 # language: pt
-@RF-10 @RNF-01 @RNF-02 @RNF-03
+@fatia-1 @RF-10 @RNF-01 @RNF-02 @RNF-03
 Funcionalidade: Uso offline, instalação e atualizações
   Para rezar em qualquer lugar
   Como pessoa que reza
@@ -95,11 +95,3 @@ Funcionalidade: Uso offline, instalação e atualizações
     Então continuo a ver a versão A
     Quando recarrego a aplicação
     Então a aplicação usa a versão B
-
-  @futuro @homilia
-  Cenário: A futura homilia não bloqueia o terço
-    # Requisito para uma versão futura; a homilia está fora do MVP.
-    Dado que uma versão futura inclui a homilia diária em áudio
-    E que a homilia não está disponível
-    Quando começo um novo terço
-    Então posso percorrer e concluir o terço sem ouvir a homilia

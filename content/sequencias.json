@@ -1,0 +1,649 @@
+{
+  "versao_esquema": "0",
+  "versao_conteudo": "0.1.0",
+  "padrao": "proposta",
+  "sequencias": [
+    {
+      "id": "proposta",
+      "titulo": "Proposta",
+      "fonte": "Sequência escolhida pelo autor do projeto em 29/12/2026",
+      "licenca": "propria",
+      "passos": [
+        {
+          "id": "inicio-sinal-da-cruz",
+          "tipo": "oracao",
+          "oracao": "sinal-da-cruz",
+          "posicao": "Cruz"
+        },
+        {
+          "id": "inicio-credo",
+          "tipo": "oracao",
+          "oracao": "credo",
+          "posicao": "Cruz"
+        },
+        {
+          "id": "inicio-pai-nosso",
+          "tipo": "oracao",
+          "oracao": "pai-nosso",
+          "posicao": "Conta grande inicial"
+        },
+        {
+          "id": "inicio-ave-maria-1",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Conta pequena inicial 1",
+          "conta": 1,
+          "total": 3
+        },
+        {
+          "id": "inicio-ave-maria-2",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Conta pequena inicial 2",
+          "conta": 2,
+          "total": 3
+        },
+        {
+          "id": "inicio-ave-maria-3",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Conta pequena inicial 3",
+          "conta": 3,
+          "total": 3
+        },
+        {
+          "id": "inicio-gloria",
+          "tipo": "oracao",
+          "oracao": "gloria",
+          "posicao": "Conta pequena inicial 3"
+        },
+        {
+          "id": "d1-anuncio",
+          "tipo": "anuncio",
+          "dezena": 1
+        },
+        {
+          "id": "d1-pai-nosso",
+          "tipo": "oracao",
+          "oracao": "pai-nosso",
+          "posicao": "Conta grande da dezena 1",
+          "dezena": 1
+        },
+        {
+          "id": "d1-ave-maria-1",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 1, conta pequena 1",
+          "conta": 1,
+          "total": 10,
+          "dezena": 1
+        },
+        {
+          "id": "d1-ave-maria-2",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 1, conta pequena 2",
+          "conta": 2,
+          "total": 10,
+          "dezena": 1
+        },
+        {
+          "id": "d1-ave-maria-3",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 1, conta pequena 3",
+          "conta": 3,
+          "total": 10,
+          "dezena": 1
+        },
+        {
+          "id": "d1-ave-maria-4",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 1, conta pequena 4",
+          "conta": 4,
+          "total": 10,
+          "dezena": 1
+        },
+        {
+          "id": "d1-ave-maria-5",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 1, conta pequena 5",
+          "conta": 5,
+          "total": 10,
+          "dezena": 1
+        },
+        {
+          "id": "d1-ave-maria-6",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 1, conta pequena 6",
+          "conta": 6,
+          "total": 10,
+          "dezena": 1
+        },
+        {
+          "id": "d1-ave-maria-7",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 1, conta pequena 7",
+          "conta": 7,
+          "total": 10,
+          "dezena": 1
+        },
+        {
+          "id": "d1-ave-maria-8",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 1, conta pequena 8",
+          "conta": 8,
+          "total": 10,
+          "dezena": 1
+        },
+        {
+          "id": "d1-ave-maria-9",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 1, conta pequena 9",
+          "conta": 9,
+          "total": 10,
+          "dezena": 1
+        },
+        {
+          "id": "d1-ave-maria-10",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 1, conta pequena 10",
+          "conta": 10,
+          "total": 10,
+          "dezena": 1
+        },
+        {
+          "id": "d1-gloria",
+          "tipo": "oracao",
+          "oracao": "gloria",
+          "posicao": "Dezena 1, conta pequena 10",
+          "dezena": 1
+        },
+        {
+          "id": "d1-o-meu-jesus",
+          "tipo": "oracao",
+          "oracao": "o-meu-jesus",
+          "posicao": "Dezena 1, conta pequena 10",
+          "dezena": 1
+        },
+        {
+          "id": "d2-anuncio",
+          "tipo": "anuncio",
+          "dezena": 2
+        },
+        {
+          "id": "d2-pai-nosso",
+          "tipo": "oracao",
+          "oracao": "pai-nosso",
+          "posicao": "Conta grande da dezena 2",
+          "dezena": 2
+        },
+        {
+          "id": "d2-ave-maria-1",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 2, conta pequena 1",
+          "conta": 1,
+          "total": 10,
+          "dezena": 2
+        },
+        {
+          "id": "d2-ave-maria-2",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 2, conta pequena 2",
+          "conta": 2,
+          "total": 10,
+          "dezena": 2
+        },
+        {
+          "id": "d2-ave-maria-3",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 2, conta pequena 3",
+          "conta": 3,
+          "total": 10,
+          "dezena": 2
+        },
+        {
+          "id": "d2-ave-maria-4",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 2, conta pequena 4",
+          "conta": 4,
+          "total": 10,
+          "dezena": 2
+        },
+        {
+          "id": "d2-ave-maria-5",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 2, conta pequena 5",
+          "conta": 5,
+          "total": 10,
+          "dezena": 2
+        },
+        {
+          "id": "d2-ave-maria-6",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 2, conta pequena 6",
+          "conta": 6,
+          "total": 10,
+          "dezena": 2
+        },
+        {
+          "id": "d2-ave-maria-7",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 2, conta pequena 7",
+          "conta": 7,
+          "total": 10,
+          "dezena": 2
+        },
+        {
+          "id": "d2-ave-maria-8",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 2, conta pequena 8",
+          "conta": 8,
+          "total": 10,
+          "dezena": 2
+        },
+        {
+          "id": "d2-ave-maria-9",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 2, conta pequena 9",
+          "conta": 9,
+          "total": 10,
+          "dezena": 2
+        },
+        {
+          "id": "d2-ave-maria-10",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 2, conta pequena 10",
+          "conta": 10,
+          "total": 10,
+          "dezena": 2
+        },
+        {
+          "id": "d2-gloria",
+          "tipo": "oracao",
+          "oracao": "gloria",
+          "posicao": "Dezena 2, conta pequena 10",
+          "dezena": 2
+        },
+        {
+          "id": "d2-o-meu-jesus",
+          "tipo": "oracao",
+          "oracao": "o-meu-jesus",
+          "posicao": "Dezena 2, conta pequena 10",
+          "dezena": 2
+        },
+        {
+          "id": "d3-anuncio",
+          "tipo": "anuncio",
+          "dezena": 3
+        },
+        {
+          "id": "d3-pai-nosso",
+          "tipo": "oracao",
+          "oracao": "pai-nosso",
+          "posicao": "Conta grande da dezena 3",
+          "dezena": 3
+        },
+        {
+          "id": "d3-ave-maria-1",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 3, conta pequena 1",
+          "conta": 1,
+          "total": 10,
+          "dezena": 3
+        },
+        {
+          "id": "d3-ave-maria-2",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 3, conta pequena 2",
+          "conta": 2,
+          "total": 10,
+          "dezena": 3
+        },
+        {
+          "id": "d3-ave-maria-3",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 3, conta pequena 3",
+          "conta": 3,
+          "total": 10,
+          "dezena": 3
+        },
+        {
+          "id": "d3-ave-maria-4",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 3, conta pequena 4",
+          "conta": 4,
+          "total": 10,
+          "dezena": 3
+        },
+        {
+          "id": "d3-ave-maria-5",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 3, conta pequena 5",
+          "conta": 5,
+          "total": 10,
+          "dezena": 3
+        },
+        {
+          "id": "d3-ave-maria-6",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 3, conta pequena 6",
+          "conta": 6,
+          "total": 10,
+          "dezena": 3
+        },
+        {
+          "id": "d3-ave-maria-7",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 3, conta pequena 7",
+          "conta": 7,
+          "total": 10,
+          "dezena": 3
+        },
+        {
+          "id": "d3-ave-maria-8",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 3, conta pequena 8",
+          "conta": 8,
+          "total": 10,
+          "dezena": 3
+        },
+        {
+          "id": "d3-ave-maria-9",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 3, conta pequena 9",
+          "conta": 9,
+          "total": 10,
+          "dezena": 3
+        },
+        {
+          "id": "d3-ave-maria-10",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 3, conta pequena 10",
+          "conta": 10,
+          "total": 10,
+          "dezena": 3
+        },
+        {
+          "id": "d3-gloria",
+          "tipo": "oracao",
+          "oracao": "gloria",
+          "posicao": "Dezena 3, conta pequena 10",
+          "dezena": 3
+        },
+        {
+          "id": "d3-o-meu-jesus",
+          "tipo": "oracao",
+          "oracao": "o-meu-jesus",
+          "posicao": "Dezena 3, conta pequena 10",
+          "dezena": 3
+        },
+        {
+          "id": "d4-anuncio",
+          "tipo": "anuncio",
+          "dezena": 4
+        },
+        {
+          "id": "d4-pai-nosso",
+          "tipo": "oracao",
+          "oracao": "pai-nosso",
+          "posicao": "Conta grande da dezena 4",
+          "dezena": 4
+        },
+        {
+          "id": "d4-ave-maria-1",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 4, conta pequena 1",
+          "conta": 1,
+          "total": 10,
+          "dezena": 4
+        },
+        {
+          "id": "d4-ave-maria-2",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 4, conta pequena 2",
+          "conta": 2,
+          "total": 10,
+          "dezena": 4
+        },
+        {
+          "id": "d4-ave-maria-3",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 4, conta pequena 3",
+          "conta": 3,
+          "total": 10,
+          "dezena": 4
+        },
+        {
+          "id": "d4-ave-maria-4",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 4, conta pequena 4",
+          "conta": 4,
+          "total": 10,
+          "dezena": 4
+        },
+        {
+          "id": "d4-ave-maria-5",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 4, conta pequena 5",
+          "conta": 5,
+          "total": 10,
+          "dezena": 4
+        },
+        {
+          "id": "d4-ave-maria-6",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 4, conta pequena 6",
+          "conta": 6,
+          "total": 10,
+          "dezena": 4
+        },
+        {
+          "id": "d4-ave-maria-7",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 4, conta pequena 7",
+          "conta": 7,
+          "total": 10,
+          "dezena": 4
+        },
+        {
+          "id": "d4-ave-maria-8",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 4, conta pequena 8",
+          "conta": 8,
+          "total": 10,
+          "dezena": 4
+        },
+        {
+          "id": "d4-ave-maria-9",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 4, conta pequena 9",
+          "conta": 9,
+          "total": 10,
+          "dezena": 4
+        },
+        {
+          "id": "d4-ave-maria-10",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 4, conta pequena 10",
+          "conta": 10,
+          "total": 10,
+          "dezena": 4
+        },
+        {
+          "id": "d4-gloria",
+          "tipo": "oracao",
+          "oracao": "gloria",
+          "posicao": "Dezena 4, conta pequena 10",
+          "dezena": 4
+        },
+        {
+          "id": "d4-o-meu-jesus",
+          "tipo": "oracao",
+          "oracao": "o-meu-jesus",
+          "posicao": "Dezena 4, conta pequena 10",
+          "dezena": 4
+        },
+        {
+          "id": "d5-anuncio",
+          "tipo": "anuncio",
+          "dezena": 5
+        },
+        {
+          "id": "d5-pai-nosso",
+          "tipo": "oracao",
+          "oracao": "pai-nosso",
+          "posicao": "Conta grande da dezena 5",
+          "dezena": 5
+        },
+        {
+          "id": "d5-ave-maria-1",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 5, conta pequena 1",
+          "conta": 1,
+          "total": 10,
+          "dezena": 5
+        },
+        {
+          "id": "d5-ave-maria-2",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 5, conta pequena 2",
+          "conta": 2,
+          "total": 10,
+          "dezena": 5
+        },
+        {
+          "id": "d5-ave-maria-3",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 5, conta pequena 3",
+          "conta": 3,
+          "total": 10,
+          "dezena": 5
+        },
+        {
+          "id": "d5-ave-maria-4",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 5, conta pequena 4",
+          "conta": 4,
+          "total": 10,
+          "dezena": 5
+        },
+        {
+          "id": "d5-ave-maria-5",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 5, conta pequena 5",
+          "conta": 5,
+          "total": 10,
+          "dezena": 5
+        },
+        {
+          "id": "d5-ave-maria-6",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 5, conta pequena 6",
+          "conta": 6,
+          "total": 10,
+          "dezena": 5
+        },
+        {
+          "id": "d5-ave-maria-7",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 5, conta pequena 7",
+          "conta": 7,
+          "total": 10,
+          "dezena": 5
+        },
+        {
+          "id": "d5-ave-maria-8",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 5, conta pequena 8",
+          "conta": 8,
+          "total": 10,
+          "dezena": 5
+        },
+        {
+          "id": "d5-ave-maria-9",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 5, conta pequena 9",
+          "conta": 9,
+          "total": 10,
+          "dezena": 5
+        },
+        {
+          "id": "d5-ave-maria-10",
+          "tipo": "oracao",
+          "oracao": "ave-maria",
+          "posicao": "Dezena 5, conta pequena 10",
+          "conta": 10,
+          "total": 10,
+          "dezena": 5
+        },
+        {
+          "id": "d5-gloria",
+          "tipo": "oracao",
+          "oracao": "gloria",
+          "posicao": "Dezena 5, conta pequena 10",
+          "dezena": 5
+        },
+        {
+          "id": "d5-o-meu-jesus",
+          "tipo": "oracao",
+          "oracao": "o-meu-jesus",
+          "posicao": "Dezena 5, conta pequena 10",
+          "dezena": 5
+        },
+        {
+          "id": "fim-salve-rainha",
+          "tipo": "oracao",
+          "oracao": "salve-rainha",
+          "posicao": "Dezena 5, conta pequena 10"
+        }
+      ]
+    }
+  ]
+}

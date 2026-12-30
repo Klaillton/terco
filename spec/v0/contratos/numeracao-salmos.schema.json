@@ -6,15 +6,19 @@
   "additionalProperties": false,
   "required": [
     "fonte",
-    "hebraica_para_vulgata"
+    "hebraica_para_vulgata",
+    "licenca",
+    "versao_esquema",
+    "versao_conteudo"
   ],
   "properties": {
     "fonte": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "hebraica_para_vulgata": {
       "type": "object",
-      "description": "chave = nº hebraico (1-150); valor = nº ou números na Vulgata. Não é 'menos 1': 9-10, 114-115, 116 e 147 não são 1:1 (Challenge)",
+      "description": "chave = nº hebraico (1-150); valor = nº ou números na Vulgata. Não é 'menos 1': 9-10, 114-115, 116 e 147 não são 1:1",
       "patternProperties": {
         "^[0-9]{1,3}$": {
           "type": "array",
@@ -27,6 +31,49 @@
         }
       },
       "additionalProperties": false
+    },
+    "licenca": {
+      "enum": [
+        "pendente",
+        "autorizada",
+        "propria",
+        "negada"
+      ]
+    },
+    "url_licenca": {
+      "type": "string",
+      "format": "uri",
+      "description": "Obrigatório quando licenca = autorizada",
+      "pattern": "^https://"
+    },
+    "atribuicao": {
+      "type": "string",
+      "description": "Texto de atribuição exigido pela licença",
+      "minLength": 1
+    },
+    "versao_esquema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "versao_conteudo": {
+      "type": "string",
+      "minLength": 1
     }
+  },
+  "if": {
+    "properties": {
+      "licenca": {
+        "const": "autorizada"
+      }
+    },
+    "required": [
+      "licenca"
+    ]
+  },
+  "then": {
+    "required": [
+      "url_licenca",
+      "atribuicao"
+    ]
   }
 }

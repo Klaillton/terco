@@ -11,8 +11,7 @@
     "fonte",
     "salmos",
     "licenca",
-    "numeracao",
-    "url_licenca"
+    "numeracao"
   ],
   "properties": {
     "versao_esquema": {
@@ -81,7 +80,8 @@
     },
     "atribuicao": {
       "type": "string",
-      "description": "Texto de atribuição exigido pela licença (ex.: CC BY 4.0)"
+      "description": "Texto de atribuição exigido pela licença (ex.: CC BY 4.0)",
+      "minLength": 1
     },
     "numeracao": {
       "enum": [
@@ -91,7 +91,24 @@
     },
     "url_licenca": {
       "type": "string",
-      "format": "uri"
+      "format": "uri",
+      "pattern": "^https://"
     }
+  },
+  "if": {
+    "properties": {
+      "licenca": {
+        "const": "autorizada"
+      }
+    },
+    "required": [
+      "licenca"
+    ]
+  },
+  "then": {
+    "required": [
+      "url_licenca",
+      "atribuicao"
+    ]
   }
 }

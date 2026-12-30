@@ -1,9 +1,6 @@
 # language: pt
-# Fontes:
-# https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html (n. 38)
-# https://www.vatican.va/special/rosary/documents/misteri_po.html
 
-@RF-01 @RF-08 @RF-09
+@fatia-1 @RF-01 @RF-08 @RF-09
 Funcionalidade: Mistérios do dia
   Para meditar os mistérios correspondentes ao dia
   Como pessoa que reza
@@ -20,7 +17,7 @@ Funcionalidade: Mistérios do dia
     Quando abro o ecrã inicial
     Então vejo os "<conjunto>"
     Quando começo um novo terço e percorro os 5 anúncios
-    Então vejo os 5 mistérios de "<conjunto>" pela ordem de "contratos/misterios-por-dia.json"
+    Então vejo os 5 mistérios de "<conjunto>" pela ordem de "content/misterios.json"
 
     Exemplos:
       | data       | dia          | conjunto            |
@@ -77,7 +74,6 @@ Funcionalidade: Mistérios do dia
       | 2027-01-02 | 2027-01-03 | domingo       | regresso à aplicação                          | Mistérios Gloriosos |
       | 2027-01-03 | 2027-01-04 | segunda-feira | fecho e volto a abrir a aplicação sem rede    | Mistérios Gozosos   |
 
-  # Comportamento provisório: ver A4 em escopo-mvp.md.
   @RF-09
   Cenário: Manter os mistérios de uma sessão que passa a meia-noite
     Dado que comecei um novo terço em "2027-01-02 23:59", sábado, na hora local do aparelho
