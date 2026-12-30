@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://terco.invalid/contratos/v0/salmos.schema.json",
+  "title": "Terço — Salmos (v0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao_esquema",
+    "versao_conteudo",
+    "traducao",
+    "fonte",
+    "salmos",
+    "licenca",
+    "numeracao",
+    "url_licenca"
+  ],
+  "properties": {
+    "versao_esquema": {
+      "type": "string"
+    },
+    "versao_conteudo": {
+      "type": "string"
+    },
+    "traducao": {
+      "type": "string",
+      "description": "ex.: Bíblia Ave-Maria (Brasil)"
+    },
+    "fonte": {
+      "type": "string",
+      "description": "URL ou referência bibliográfica da edição"
+    },
+    "salmos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "numero",
+          "versiculos"
+        ],
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "versiculos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "v",
+                "texto"
+              ],
+              "properties": {
+                "v": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "texto": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "numero": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 150,
+            "description": "Número na numeração indicada em `numeracao`"
+          }
+        }
+      }
+    },
+    "licenca": {
+      "enum": [
+        "pendente",
+        "autorizada",
+        "propria",
+        "negada"
+      ]
+    },
+    "atribuicao": {
+      "type": "string",
+      "description": "Texto de atribuição exigido pela licença (ex.: CC BY 4.0)"
+    },
+    "numeracao": {
+      "enum": [
+        "vulgata",
+        "hebraica"
+      ]
+    },
+    "url_licenca": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}

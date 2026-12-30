@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://terco.invalid/contratos/v0/numeracao-salmos.schema.json",
+  "title": "Conversão hebraica -> Vulgata dos salmos (tabela fixa, facto)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fonte",
+    "hebraica_para_vulgata"
+  ],
+  "properties": {
+    "fonte": {
+      "type": "string"
+    },
+    "hebraica_para_vulgata": {
+      "type": "object",
+      "description": "chave = nº hebraico (1-150); valor = nº ou números na Vulgata. Não é 'menos 1': 9-10, 114-115, 116 e 147 não são 1:1 (Challenge)",
+      "patternProperties": {
+        "^[0-9]{1,3}$": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 150
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

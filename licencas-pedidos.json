@@ -1,0 +1,18 @@
+{
+  "pedidos": [
+    {
+      "texto": "Salmos da Bíblia Ave-Maria",
+      "titular": "Editora Ave-Maria",
+      "pedido_em": null,
+      "estado": "pendente",
+      "ficheiro": "content/local/salmos-avemaria.json"
+    },
+    {
+      "texto": "Textos da forma de Fátima copiados do santuário",
+      "titular": "Santuário de Fátima",
+      "pedido_em": null,
+      "estado": "pendente",
+      "ficheiro": "content/local/fatima.json"
+    }
+  ]
+}
